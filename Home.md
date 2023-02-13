@@ -75,7 +75,7 @@ leihs is in use at several universities and organizations:
  * [Fachhochschule Kärnten](https://www.fh-kaernten.at/), Austria
  * [Staatliche Hochschule für Musik Trossingen](http://www.mh-trossingen.de), Trossingen, Germany
  * [Bauhaus-Universität Weimar](https://www.uni-weimar.de), Germany
- * [Osnabrück University] (https://www.uni-osnabrueck.de/en/home/), Germany
+ * [Osnabrück University](https://www.uni-osnabrueck.de/en/home/), Germany
  * Please create an issue if you would like to be listed here.
 
 # Versioning
