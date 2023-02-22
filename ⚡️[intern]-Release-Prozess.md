@@ -253,12 +253,23 @@ open "https://github.com/Madek/madek/settings/branches/"
 
 ### Only for stable release: Push to "stable" branches
 
+Push to stable branches:
+
 ```bash
 RELEASE_REF="$(git log -n1 --format="%H" HEAD)"
 git push -f origin HEAD:refs/heads/v/$RELEASE_MAJOR_MINOR-stable
 git push -f origin $RELEASE_REF:refs/heads/stable
+```
+
+Push to `zhdk/deploy` (Note: in Madek this will trigger a nightly prod deploy! So only do when this is intended)
+
+```bash
 git push -f origin $RELEASE_REF:refs/heads/zhdk/deploy
-# cleanup
+```
+
+Cleanup (delete the work branches):
+
+```bash
 git push origin :refs/heads/v/$RELEASE_MAJOR_MINOR-staging
 git push origin :refs/heads/$DEV_INITIALS/v/$RELEASE_MAJOR_MINOR-staging
 ```
