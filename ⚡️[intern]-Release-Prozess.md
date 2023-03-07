@@ -143,7 +143,7 @@ Note: The task "Meta > origin/master is ancestor of HEAD" (or alike) will typica
 
 ### Deploy to `staging.leihs.zhdk.ch`
 
-Run job from CI (Is this needed? We need to deploy again later anyway, because of the correct release notes' display.)
+Run job from CI ( ❓ Is this needed? We need to deploy again later anyway, because of the correct release notes' display.)
 
 ### Push to v/x.y-staging and zhdk/staging
 
