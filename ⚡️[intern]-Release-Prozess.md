@@ -177,10 +177,9 @@ cd deploy
 bin/build-release-archive
 cd ..
 open "https://github.com/leihs/leihs/releases/new?tag=${RELEASE_NAME}&prerelease=$(test -z $RELEASE_PRE || echo 1)&title=Leihs%20${RELEASE_NAME}&target=stable"
-open "./deploy/tmp/release-builds/${RELEASE_NAME}/" # 🐛 won't work currently, see below
+open "./deploy/tmp/release-builds/${RELEASE_NAME}/"
 cat "config/releases/${RELEASE}.md" | pbcopy 
 ```
-🐛 Currently `bin/build-release-archive` has a bug, the artifact will be created in `/deploy/tmp/release-builds/🪲🪲🪲some_very_weird_folder_name/🪲🪲🪲another_weird_folder/${RELEASE_NAME}/`. Workaround: open `release-builds` in Finder and open the weird folders to get to the artifact.
 
 Then upload `build-artefacts.tar.gz` to github release, paste notes and save as draft.
 
