@@ -4,6 +4,7 @@
 * [Definition](#user-content-definition)
 * [Computation](#user-content-computation)
     * [Running reservations](#user-content-running-reservations)
+    * [Initial available quantities of the entitlement groups](#user-content-initial-available-quantities-of-the-entitlement-groups)
     * [Changes of available quantities](#user-content-changes-of-available-quantities)
     * [General group](#user-content-general-group)
     * [Example](#user-content-example)
@@ -35,7 +36,7 @@ https://github.com/leihs/leihs_legacy/blob/master/app/models/availability/main.r
 
 The starting position for the computation are the so-called **running reservations** for the model in the inventory pool. Each of these reservations must fulfill the following conditions:
 * The type is an `ItemLine`.
-* The status is not `rejected` or `closed`.
+* The status is not `draft`, `rejected`, `canceled` or `closed`.
 * The `unsubmitted` reservation is **not** from an expired basket (expired: `updated_at < (now() - settings.timeout_minutes)`).
 * The return back date of the reservation is *not overdue*. It means that the end date is not in the past and at the same time an item is assigned.
      * Case: `status = 'signed' AND item_id IS NOT NULL` is clear (item handed over, in contract and not returned back yet).
@@ -45,6 +46,12 @@ They are sorted as follows:
 * `created_at ASC`
 
 ***This order has impact on the outcome of the computation of the available quantities across entitlement groups. In case of a conflict (overbooking), reservations of users created sooner are prioritised higher (see soft overbooking example; model's timeline; unavailable/not guaranteed item line).***
+
+#### Initial available quantities of the entitlement groups
+
+The system does not guarantuee that the entitled quantity of an entitlement group is actually available (due to retirement of items). To display the correct quantity in customer's booking calendar, the *initial available quantity of the entitlement groups is configurable*. In this particular case it is either the entitled quantity itself or the actual available quantity of the model (whichever of them is lower). 
+
+However, in the case of the lending manager's booking calender and model's timeline it is always the entitled quantity. The reason for this being the need of the lending manager's to see all the possible conflicts and their causes.
 
 #### Changes of available quantities
 
@@ -376,6 +383,7 @@ Customer's booking calendar:
 * Open dates of the inventory pool (DB: `workdays`, `holidays`)
 * Reservation advance days (DB: `workdays.reservation_advance_days`)
 * Maximal allowed number of visits on workdays (DB: `workdays.max_visits`)
+* The actual available quantity of a model in regards to entitled quantity in the entitlement groups (see [Initial available quantities of the entitlement groups](#user-content-initial-available-quantities-of-the-entitlement-groups))
 
 ### Notes
 
