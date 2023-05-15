@@ -8,5 +8,5 @@ Is to be found within our [documentation submodule](https://github.com/leihs/lei
 
 # Release Notes
 
-The list of changes made to Leihs has changed. Since version 4.5 the human readable change list is only updated [here](https://github.com/leihs/leihs/tree/master/config/releases)
+The list of changes made to Leihs has changed. Since version 4.5 the human readable change list is only updated [here](https://github.com/leihs/leihs/releases)
 
