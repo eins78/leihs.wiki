@@ -235,9 +235,13 @@ open "https://github.com/Madek/Madek/releases/"
 
 ### Leihs: Deploy to `staging.leihs.zhdk.ch` again
 
+Run job from CI.
+
 This is needed to have https://staging.leihs.zhdk.ch/release show the correct release info.
 
-Run job from CI
+### Madek: Deploy to `staging.madek.zhdk.ch`
+
+Run job from CI.
 
 ### Adjust branch protection rules if necessary
 
