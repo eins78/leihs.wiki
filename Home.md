@@ -37,8 +37,7 @@ Below are the login details you can use. For the description of the roles see [h
 The demo installation is located at https://demo.leihs.zhdk.ch.
 
 # Features
-~~An up-to-date, human-readable specification of all our scenarios is to be found [here](https://relishapp.com/leihs/).~~
-We are evaluating a new solution to show the feature list. Stay tuned.
+Please read the manual (german only) https://github.com/leihs/manual/wiki
 
 # Release Notes
 The list of changes made to Leihs has changed. Since version 4.5 the human readable change list is only updated [here](https://github.com/leihs/leihs/releases)
