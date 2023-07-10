@@ -106,8 +106,8 @@ Create the release file `touch config/releases/${RELEASE}.md` (e.g. config/relea
   ---
   ```
 - Clear the old release notes and fill in the new ones. Use the following script to generate them from git log:
-  - Leihs: `./dev/git-release-notes`
-  - Madek: `./dev/release-notes`
+  - Leihs: `./dev/git-release-notes | pbcopy`
+  - Madek: `./dev/release-notes | pbcopy`
 - Then edit them for relevance and readability
   - Remove all "chore" stuff (or something like "update leihs-ui", "update shared-clj"). 
   - Prefix and order them by "fix: ", "feat: " and "chore: "
