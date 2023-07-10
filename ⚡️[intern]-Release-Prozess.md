@@ -94,7 +94,7 @@ git checkout -B ${DEV_INITIALS}/v/$RELEASE_MAJOR_MINOR-staging
 
 #### For RC.1
 
-Create the release file `config/releases/${RELEASE}.md` (e.g. config/releases/6.8.0-RC.1.md): 
+Create the release file `touch config/releases/${RELEASE}.md` (e.g. config/releases/6.8.0-RC.1.md): 
 
 - Copy the file from the last release, keep and edit the top lines, e.g. like this:
   ```
