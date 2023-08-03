@@ -151,7 +151,7 @@ Run job from CI ( ❓ Is this needed? We need to deploy again later anyway, beca
 
 ```bash
 git push -f origin "${RELEASE_REF}:refs/heads/v/${RELEASE_MAJOR_MINOR}-staging"
-git push -f origin "${RELEASE_REF}:zhdk/staging"
+git push -f origin "${RELEASE_REF}:refs/heads/zhdk/staging"
 ```
 
 ### Create a Pull Request (only for RC.1)
