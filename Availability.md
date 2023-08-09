@@ -252,7 +252,7 @@ $ self.changes.sort.to_h # =>
 
 Given User B wants to reserve one more item of the model from 2018-06-27 to 2018-07-12, then the booking calendar looks like follows:
 
-![Image of booking calendar of User B](https://raw.githubusercontent.com/leihs/leihs_documentation/mk/master/sources/business_logic/availability_example/user_b_booking_calendar.png)
+![Image of booking calendar of User B](https://raw.githubusercontent.com/leihs/leihs_documentation/master/sources/business_logic/availability_example/user_b_booking_calendar.png)
 
 Explanation of the time-clustered quantities:
 * Wed, 27 Jun 2018 - Wed, 28 Jun 2018
