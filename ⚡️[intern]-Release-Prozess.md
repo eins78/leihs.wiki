@@ -373,6 +373,10 @@ git push --force
 git push origin HEAD:master
 ```
 
+### Leihs: Deploy to `demo.leihs.zhdk.ch` again
+
+Run job from CI.
+
 ### Madek, only for stable release: deploy to demo from cider
 
 ```bash
