@@ -373,7 +373,7 @@ git push --force
 git push origin HEAD:master
 ```
 
-### Leihs: Deploy to `demo.leihs.zhdk.ch` again
+### Leihs: Deploy to `demo.leihs.zhdk.ch`
 
 Run job from CI.
 
