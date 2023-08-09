@@ -243,17 +243,6 @@ This is needed to have https://staging.leihs.zhdk.ch/release show the correct re
 
 Run job from CI.
 
-### Adjust branch protection rules if necessary
-
-❓ When is this needed?
-
-```bash
-# leihs: 
-open "https://github.com/leihs/leihs/settings/branches/"
-# Madek:
-open "https://github.com/Madek/madek/settings/branches/"
-```
-
 ### Only for stable release: Push to "stable" branches
 
 Push to stable branches:
