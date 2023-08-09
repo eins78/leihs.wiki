@@ -298,6 +298,31 @@ echo ":bellhop_bell: Madek ${RELEASE_NAME} was released :rocket: https://github.
 
 ...and paste into the Slack channel "everybody-leihs" or "everybody-madek".
 
+### Leihs, only for stable release: Update `leihs-server-inventory`
+
+Checkout the repo to local machine if not done before: 
+
+```bash
+git clone https://github.com/zhdk/leihs-server-inventory
+cd leihs-server-inventory
+git submodule update --recursive --force --init
+```
+
+Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the following command:
+
+```bash
+git fetch --all --recurse-submodules
+git submodule update --recursive --force --init
+git switch -C $DEV_INITIALS/leihs-release
+cd leihs
+git switch --detach --recurse-submodules $RELEASE_NAME
+cd ..
+git add leihs
+git commit -m "Upgrade Leihs to ${RELEASE_NAME}"
+git push --force
+git push origin HEAD:master
+```
+
 ### Leihs, only for stable release: Update `leihs-instance`
 
 Checkout the repo to local machine if not done before: 
@@ -311,7 +336,16 @@ git submodule update --recursive --force --init
 Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the following command:
 
 ```bash
-./scripts/update_leihs_latest "${RELEASE_NAME}"
+git fetch --all --recurse-submodules
+git submodule update --recursive --force --init
+git switch -C $DEV_INITIALS/leihs-release
+cd leihs
+git switch --detach --recurse-submodules $RELEASE_NAME
+cd ..
+git add leihs
+git commit -m "Upgrade Leihs to ${RELEASE_NAME}"
+git push --force
+git push origin HEAD:master
 ```
 
 ### Leihs, only for stable release: Update `demo.leihs.zhdk.ch`
@@ -327,7 +361,16 @@ git submodule update --recursive --force --init
 Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the following command:
 
 ```bash
-./scripts/update_leihs_latest "${RELEASE_NAME}"
+git fetch --all --recurse-submodules
+git submodule update --recursive --force --init
+git switch -C $DEV_INITIALS/leihs-release
+cd leihs
+git switch --detach --recurse-submodules $RELEASE_NAME
+cd ..
+git add leihs
+git commit -m "Upgrade Leihs to ${RELEASE_NAME}"
+git push --force
+git push origin HEAD:master
 ```
 
 ### Madek, only for stable release: deploy to demo from cider
