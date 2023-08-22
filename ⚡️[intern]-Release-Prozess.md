@@ -141,10 +141,6 @@ The daring can continue with the next steps...
 
 Note: The task "Meta > origin/master is ancestor of HEAD" (or alike) will typically not pass. That's OK. Release branches will not be merged back to master. 
 
-### Deploy to `staging.leihs.zhdk.ch`
-
-Run job from CI ( ❓ Is this needed? We need to deploy again later anyway, because of the correct release notes' display.)
-
 ### Push to v/x.y-staging and zhdk/staging
 
 (`RELEASE_REF` must have been set! see above "Commit and push")
