@@ -163,12 +163,14 @@ open "https://github.com/Madek/Madek/compare/stable...v/${RELEASE_MAJOR_MINOR}-s
 #### Leihs
 
 ```bash
+open "https://github.com/leihs/leihs/releases/new?tag=${RELEASE_NAME}&prerelease=$(test -z $RELEASE_PRE || echo 1)&title=Leihs%20${RELEASE_NAME}&target=stable"
+cat "config/releases/${RELEASE}.md" | pbcopy
+# Save the draft!
 cd deploy
 bin/build-release-archive
 cd ..
-open "https://github.com/leihs/leihs/releases/new?tag=${RELEASE_NAME}&prerelease=$(test -z $RELEASE_PRE || echo 1)&title=Leihs%20${RELEASE_NAME}&target=stable"
-open "./deploy/tmp/release-builds/${RELEASE_NAME}/"
-cat "config/releases/${RELEASE}.md" | pbcopy 
+open "./deploy/tmp/release-builds/${RELEASE_NAME}/" 
+# Upload to artifact to the release page on GH and save the draft!
 ```
 
 Then upload `build-artefacts.tar.gz` to github release, paste notes and save as draft.
@@ -176,12 +178,14 @@ Then upload `build-artefacts.tar.gz` to github release, paste notes and save as 
 #### Madek
 
 ```bash
+open "https://github.com/Madek/Madek/releases/new?tag=${RELEASE_NAME}&prerelease=$(test -z $RELEASE_PRE || echo 1)&title=Madek%20${RELEASE_NAME}&target=stable"
+cat "config/releases/${RELEASE}.md" | pbcopy 
+# Save the draft!
 cd deploy
 RELEASE=$RELEASE bin/archive-build
 cd ..
-open "https://github.com/Madek/Madek/releases/new?tag=${RELEASE_NAME}&prerelease=$(test -z $RELEASE_PRE || echo 1)&title=Madek%20${RELEASE_NAME}&target=stable"
 open "./deploy/"
-cat "config/releases/${RELEASE}.md" | pbcopy 
+# Upload to artifact to the release page on GH and save the draft!
 ```
 
 Then upload `madek.tar.gz` to github release, paste notes and save as draft
