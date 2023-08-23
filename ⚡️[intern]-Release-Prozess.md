@@ -144,6 +144,14 @@ git push -f origin "${RELEASE_REF}:refs/heads/v/${RELEASE_MAJOR_MINOR}-staging"
 git push -f origin "${RELEASE_REF}:refs/heads/zhdk/staging"
 ```
 
+### Leihs: Deploy to `staging.leihs.zhdk.ch`
+
+Run the respective job without DB-restore (quicker) from CI.
+
+### Madek: Deploy to `staging.madek.zhdk.ch`
+
+Run job from CI.
+
 ### Create a Pull Request (only for RC.1)
 
 Helper script for Leihs:
@@ -245,7 +253,9 @@ git push -f origin HEAD:refs/heads/v/$RELEASE_MAJOR_MINOR-stable
 git push -f origin $RELEASE_REF:refs/heads/stable
 ```
 
-Push to `zhdk/deploy` (Note: in Madek this will trigger a nightly prod deploy! So only do when this is intended)
+#### Madek only: if desired push to `zhdk/deploy` for automatic deploy to PROD
+
+Note: in Madek this will trigger a nightly prod deploy! So only do when this is intended.
 
 ```bash
 git push -f origin $RELEASE_REF:refs/heads/zhdk/deploy
@@ -272,6 +282,9 @@ git commit -m 'chore: sync release info'
 git push origin -f HEAD:$DEV_INITIALS/merge-$RELEASE_MAJOR_MINOR
 # wait for CI…
 git push origin HEAD:master
+git checkout origin/master
+git branch -D ${DEV_INITIALS}/merge-$RELEASE_MAJOR_MINOR
+git push origin :${DEV_INITIALS}/merge-$RELEASE_MAJOR_MINOR
 ```
 
 ### Announcement in Slack
@@ -305,7 +318,7 @@ Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the follo
 ```bash
 git fetch --all --recurse-submodules
 git submodule update --recursive --force --init
-git switch -C $DEV_INITIALS/leihs-release
+git switch -C $DEV_INITIALS/leihs-release origin/master
 cd leihs
 git switch --detach --recurse-submodules $RELEASE_NAME
 cd ..
@@ -313,6 +326,12 @@ git add leihs
 git commit -m "Upgrade Leihs to ${RELEASE_NAME}"
 git push --force
 git push origin HEAD:master
+```
+
+#### Leihs only: if desired, push to `deploy` for automatic deploy to PROD (and STAGING) 
+
+```
+git push origin HEAD:deploy
 ```
 
 ### Leihs, only for stable release: Update `leihs-instance`
@@ -330,7 +349,7 @@ Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the follo
 ```bash
 git fetch --all --recurse-submodules
 git submodule update --recursive --force --init
-git switch -C $DEV_INITIALS/leihs-release
+git switch -C $DEV_INITIALS/leihs-release origin/master
 cd leihs
 git switch --detach --recurse-submodules $RELEASE_NAME
 cd ..
@@ -355,7 +374,7 @@ Make sure the env var `RELEASE_NAME` is set (e.g. "6.8.0") and execute the follo
 ```bash
 git fetch --all --recurse-submodules
 git submodule update --recursive --force --init
-git switch -C $DEV_INITIALS/leihs-release
+git switch -C $DEV_INITIALS/leihs-release origin/master
 cd leihs
 git switch --detach --recurse-submodules $RELEASE_NAME
 cd ..
