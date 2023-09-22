@@ -14,4 +14,4 @@ for detailed instructions on how to setup leihs for the first time, as well as u
 
 # Troubleshooting
 
-Having carefully followed the described steps, Ansible playbooks should run smoothly. However, the world is not perfect, so in case of troubles one may take a look at [the possible caveats](https://github.com/leihs/leihs/wiki/Deployment-Caveats).
+Having carefully followed the described steps, Ansible playbooks should run smoothly. However, the world is not perfect, so in case of any troubles you can let us know by opening an issue and we will try to address it according to our capacity.
