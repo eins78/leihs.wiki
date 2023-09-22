@@ -1,4 +1,10 @@
-Almost all Leihs upgrades up to version `5.0.0` work the following way:
+## Upgrade procedure from version `4.0.0`
+
+Upgrades from version `4.0.0` are done using Ansible. For the most recent upgrade instructions see: https://github.com/leihs/leihs-instance/blob/master/GUIDE.md#upgrade.
+
+## Uprade procedure up to version `3.72.0`
+
+Almost all Leihs upgrades up to version `3.72.0` work the following way:
 
 * Put the new leihs source code somewhere. For example
   * new directory: /home/leihs/leihs-N.N.N
