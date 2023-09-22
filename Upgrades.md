@@ -1,4 +1,4 @@
-Almost all Leihs upgrades work the same way:
+Almost all Leihs upgrades up to version `5.0.0` work the following way:
 
 * Put the new leihs source code somewhere. For example
   * new directory: /home/leihs/leihs-N.N.N
