@@ -1,0 +1,5 @@
+- deployment: the inventory configuration needs to be adjusted. An [example commit with these changes](https://github.com/leihs/demo.leihs.zhdk.ch/commit/a99c8fd553e59802e2805626f893a47b04e06831) can be seen in the demo hosting repository.
+- copy the declaration of `leihs_external_hostname` from `settings/yourhost.yml` to `host_vars/yourhost.yml` file for this host.
+- make sure the `leihs_external_hostname` `host_vars/yourhost.yml` defines the correct external hostname, with no scheme, e.g. `leihs_external_hostname: "leihs.example.org"`
+- make sure that all the other values in `config/settings.yml` are saved into the settings (see in DB or Admin UI). This will be the case if you have not changed the settings since the last deploy.
+- remove the folder `settings`
