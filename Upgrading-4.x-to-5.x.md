@@ -1,0 +1,1 @@
+IMPORTANT NOTE: Upgrade to 5.1 leads to deletion of all database passwords, which have to be set again. For that there is a new reset password feature. If you are a new instance installing from scratch then there is no problem.
