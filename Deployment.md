@@ -3,7 +3,7 @@ You are advised to install latest version 7 (`stable` branch). Earlier versions 
 # General prerequisites
 
 * Server running Debian or Ubuntu (referred to as managed node from here on).
-* Acquaintance with [Ansible](https://docs.ansible.com/). This includes having installed Ansible (and related stuff) on the control machine and met the requirements on the managed node (see: [Intro Installation](https://docs.ansible.com/ansible/intro_installation.html)).
+* Acquaintance with [Ansible](https://docs.ansible.com/). This includes having installed Ansible (and related stuff) on the control machine and met the requirements on the managed node (see: [Getting started with Ansible](https://docs.ansible.com/ansible/latest/getting_started/index.html)).
 * SSH access as *root* from the control machine to the managed node (public/private key-pair setup).
 
 # Installing from scratch
