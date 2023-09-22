@@ -1,8 +1,14 @@
-## Upgrade procedure from version `4.0.0`
+## Upgrade procedure starting from version `4.0.0`
 
-Upgrades from version `4.0.0` are done using Ansible. For the most recent upgrade instructions see: https://github.com/leihs/leihs-instance/blob/master/GUIDE.md#upgrade.
+Upgrades from version `4.0.0` are done using Ansible. For the most recent upgrade instructions see: https://github.com/leihs/leihs-instance/blob/master/GUIDE.md#upgrade. 
 
-## Uprade procedure up to version `3.72.0`
+Also see: [Upgrading 3.45.1 to >= 4.0.0](https://github.com/leihs/leihs/wiki/Deployment#upgrading-from-v3-to-v4).
+
+### Upgrade sequence and instructions for 4.0.0 -> 7.x
+* [Upgrading 4.x to 5.x](https://github.com/leihs/leihs/wiki/Upgrading-4.x-to-5.x)
+* [Upgrading 5.x to 6.x](https://github.com/leihs/leihs/wiki/Upgrading-5.x-to-6.x)
+
+## Upgrade procedure up to version `3.72.0`
 
 Almost all Leihs upgrades up to version `3.72.0` work the following way:
 
@@ -34,7 +40,7 @@ If you run leihs straight from git, you can of course also just switch to the ne
 
 But again, this only works if you've checked out leihs straight from git before. This won't work on a leihs installation unpacked from a tarball.
 
-## Upgrade stepping stones from very old versions
+### Upgrade stepping stones from very old versions
 
 If your leihs version has not been updated in quite some time, you will need to use a combination of different older versions of tools and you will have to reach specific stepping stones in leihs history so that you can upgrade to the very latest version.
 
@@ -56,14 +62,8 @@ It's necessary to use a specific (and outdated) version of Rubygems to be able t
 | 3.23.0 | 3.36.0 | latest |
 | 3.36.0 | latest | latest |
 
-## Upgrading 2.9.14 to 3.0.0
 
-Detailed instructions are to be found [here](https://github.com/leihs/leihs/wiki/Upgrading-2.9.14-to-3.0.0)
-
-## Upgrading >= 3.0.0 to 3.45.1
-
-Detailed instructions are to be found [here](https://github.com/leihs/leihs/wiki/Upgrading-3.0.0-to-3.45.1)
-
-## Upgrading 3.45.1 to >= 4.0.0
-
-Detailed instructions are to be found [here](https://github.com/leihs/leihs/wiki/Deployment#upgrading-from-v3-to-v4)
+### Upgrade sequence and instructions for 2.9.14 -> 4.x
+* [Upgrading 2.9.14 to 3.0.0](https://github.com/leihs/leihs/wiki/Upgrading-2.9.14-to-3.0.0)
+* [Upgrading >= 3.0.0 to 3.45.1](https://github.com/leihs/leihs/wiki/Upgrading-3.0.0-to-3.45.1)
+* [Upgrading 3.45.1 to >= 4.0.0](https://github.com/leihs/leihs/wiki/Deployment#upgrading-from-v3-to-v4)
