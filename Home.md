@@ -76,6 +76,7 @@ leihs is in use at several universities and organizations:
  * [Bauhaus-Universität Weimar](https://www.uni-weimar.de), Germany
  * [Osnabrück University](https://www.uni-osnabrueck.de/en/home/), Germany
  * [Hochschule Merseburg](https://www.hs-merseburg.de), Germany
+ * [Hochschule Mainz](https://www.hs-mainz.de/), Germany
  * Please create an issue if you would like to be listed here.
 
 # Versioning
