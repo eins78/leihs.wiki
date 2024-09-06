@@ -8,9 +8,8 @@ You are advised to install latest version 7 (`stable` branch). Earlier versions 
 
 # Installing from scratch
 
-See [Leihs Hosting Guide](https://github.com/leihs/leihs-instance/blob/master/GUIDE.md)
-for detailed instructions on how to setup leihs for the first time, as well as upgrading.
-
+See the [Leihs Demo Deployment](https://github.com/leihs/leihs-instance) for an example 
+and the [Leihs Deploy Project](https://github.com/leihs/leihs_deploy) for details. 
 
 # Troubleshooting
 
