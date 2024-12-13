@@ -42,6 +42,10 @@ Please read the manual (german only) https://github.com/leihs/manual/wiki
 # Release Notes
 The list of changes made to Leihs has changed. Since version 4.5 the human readable change list is only updated [here](https://github.com/leihs/leihs/releases)
 
+# Installation
+[Setup a Leihs instance](https://github.com/leihs/leihs-instance).
+The [leihs-deploy project](https://github.com/leihs/leihs_deploy) provides documentation on deploying Leihs.
+
 # Browsers
 
 Firefox, Chrome and Safari are the only supported browsers.
