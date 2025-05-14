@@ -274,7 +274,7 @@ Explanation of the time-clustered quantities:
 
 The lending and inventory managers can open the timeline for the model. This timeline is kind of a graphical representation of the availability object explained before. 
 
-![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/mk/master/sources/business_logic/availability_example/model_timeline.png)
+![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/master/sources/business_logic/availability_example/model_timeline.png)
 
 One sees within it:
 * *Running reservations* for the model.
@@ -309,7 +309,7 @@ $ Example.instance_eval { @model.availability_in(@pool) } # =>
 
 As one can see looking at the respective change date, the new reservation (`@r5`) was assigned to Group 1, which the User C is not member of.
 
-![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/mk/master/sources/business_logic/availability_example/soft_overbooking_timeline.png)
+![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/master/sources/business_logic/availability_example/soft_overbooking_timeline.png)
 
 #### Hard overbooking
 
@@ -361,7 +361,7 @@ The case of 1st change (Wed, 27 Jun 2018) and 3rd change (Mon, 02 Jul 2018):
 * It is a soft overbooking, that's why the reservation is highlighted with a red border.
 * The total available quantities are -1 and highlighted with red for the respective time spans.
 
-![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/mk/master/sources/business_logic/availability_example/hard_overbooking_timeline.png)
+![Image of model's timeline](https://raw.githubusercontent.com/leihs/leihs_documentation/master/sources/business_logic/availability_example/hard_overbooking_timeline.png)
 
 ### Self-blocking
 
