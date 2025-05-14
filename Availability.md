@@ -45,7 +45,7 @@ The starting position for the computation are the so-called **running reservatio
 They are sorted as follows:
 * `created_at ASC`
 
-***This order has impact on the outcome of the computation of the available quantities across entitlement groups. In case of a conflict (overbooking), reservations of users created sooner are prioritised higher (see soft overbooking example; model's timeline; unavailable/not guaranteed item line).***
+***This order has impact on the outcome of the computation of the available quantities across entitlement groups. In case of a conflict (overbooking), reservations of users created earlier are prioritised higher (see soft overbooking example; model's timeline; unavailable/not guaranteed item line).***
 
 #### Initial available quantities of the entitlement groups
 
