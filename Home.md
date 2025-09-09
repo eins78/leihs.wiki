@@ -56,37 +56,43 @@ If you are having troubles with the deployment, setting up the development envir
 
 In case of our inability to support you, we encourage you or your organisation to find a suitable partner to support you. We at ZHdK do not feel obliged in any way to offer any kind of support.
 
-# leihs Blog
-
-Presently not maintained anymore, but some old useful information may be find [there](https://blog.zhdk.ch/leihs).
 
 # References (Who uses leihs?)
 
 leihs is in use at several universities and organizations:
 
- * [Zürich University of the Arts (ZHdK)](http://www.zhdk.ch), Zürich, Switzerland
- * [Bern University of the Arts (BUA/HKB)](http://hkb.bfh.ch), Bern, Switzerland
- * [Berliner Technische Kunsthochschule (btk)](http://www.btk-fh.de/), Berlin, Germany
- * [University of Applied Sciences HTW Chur](http://www.fh-htwchur.ch), Switzerland
- * [Lucerne University of Applied Sciences and Arts](http://www.hslu.ch), Switzerland
+ * [Zürich University of the Arts (ZHdK)](https://www.zhdk.ch), Zürich, Switzerland
+ * [Bern University of the Arts (BUA/HKB)](https://hkb.bfh.ch), Bern, Switzerland
+ * [Berliner Technische Kunsthochschule (btk)](https://www.btk-fh.de/), Berlin, Germany
+ * [University of Applied Sciences HTW Chur](https://www.fh-htwchur.ch), Switzerland
+ * [Lucerne University of Applied Sciences and Arts](https://www.hslu.ch), Switzerland
+ * [University of Applied Sciences and Arts Northwestern Switzerland](https://www.fhnw.ch), Switzerland
  * University of Brighton, United Kingdom
  * University of Worcester, United Kingdom. 3 instances of leihs
- * [Middle Tennessee State University](http://www.mtsu.edu), Tennessee, USA
+ * [Middle Tennessee State University](https://www.mtsu.edu), Tennessee, USA
  * Fachhochschule Vorarlberg, Austria
- * [Konstfack Stockholm](http://www.konstfack.se), Sweden
+ * [Konstfack Stockholm](https://www.konstfack.se), Sweden
  * [School of Business and Engineering Vaud HEIG-VD](https://heig-vd.ch), Yverdon-les-Bains, Switzerland
  * [Fachhochschule Kärnten](https://www.fh-kaernten.at/), Austria
- * [Staatliche Hochschule für Musik Trossingen](http://www.mh-trossingen.de), Trossingen, Germany
+ * [Staatliche Hochschule für Musik Trossingen](https://www.mh-trossingen.de), Trossingen, Germany
  * [Bauhaus-Universität Weimar](https://www.uni-weimar.de), Germany
  * [Osnabrück University](https://www.uni-osnabrueck.de/en/home/), Germany
  * [Hochschule Merseburg](https://www.hs-merseburg.de), Germany
  * [Hochschule Mainz](https://www.hs-mainz.de/), Germany
  * Please create an issue if you would like to be listed here.
 
+# Sponsors & Support
+We would like to thank the financial supporters of our open source project – your contributions help us develop, maintain, and improve the software. Financial support is very welcome and greatly appreciated. For inquiries regarding sponsorship or funding, please contact info.admin@zhdk.ch.
+
+Thank you:
+ * [Lucerne University of Applied Sciences and Arts](https://www.hslu.ch), Switzerland
+ * [University of Applied Sciences and Arts Northwestern Switzerland](https://www.fhnw.ch), Switzerland
+
+
 # Versioning
 
-We subscribe to the [Semantic Versioning](http://semver.org/) approach.
+We subscribe to the [Semantic Versioning](https://semver.org/) approach.
 
 # License
 
-leihs is [Free Software](http://www.gnu.org/philosophy/free-sw.html), licensed under the [GNU General Public License (GPL) version 3.0](http://www.gnu.org/licenses/gpl-3.0.txt).
+leihs is [Free Software](https://www.gnu.org/philosophy/free-sw.html), licensed under the [GNU General Public License (GPL) version 3.0](https://www.gnu.org/licenses/gpl-3.0.txt).
