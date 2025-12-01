@@ -79,6 +79,8 @@ leihs is in use at several universities and organizations:
  * [Osnabrück University](https://www.uni-osnabrueck.de/en/home/), Germany
  * [Hochschule Merseburg](https://www.hs-merseburg.de), Germany
  * [Hochschule Mainz](https://www.hs-mainz.de/), Germany
+ * [eikon - Berufsfachschule für Gestaltung](https://eikon.ch/berufsfachschule-fur-gestaltung/), Switzerland
+
  * Please create an issue if you would like to be listed here.
 
 # Sponsors & Support
