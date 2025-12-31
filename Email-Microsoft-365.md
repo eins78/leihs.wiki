@@ -37,13 +37,13 @@ Go to [portal.azure.com](https://portal.azure.com) and sign in with your Microso
 
 In the search bar at the top, type **"App registrations"** and select it from the results.
 
-![Search for App Registrations](images/email-ms365-01-azure-search-app-reg.png)
+![Search for App Registrations](email-ms365-01-azure-search-app-reg.png)
 
 ### 1.2 Create a New Registration
 
 Click **New registration** to create a new app.
 
-![New Registration Button](images/email-ms365-02-app-reg-list.png)
+![New Registration Button](email-ms365-02-app-reg-list.png)
 
 ### 1.3 Configure the App
 
@@ -58,7 +58,7 @@ Fill in the registration form:
 
 Click **Register**.
 
-![App Registration Form](images/email-ms365-03-register-app-form.png)
+![App Registration Form](email-ms365-03-register-app-form.png)
 
 ### 1.4 Copy the Application IDs
 
@@ -67,7 +67,7 @@ After registration, you'll see the app's **Overview** page. Copy these two value
 - **Application (client) ID** - identifies your app
 - **Directory (tenant) ID** - identifies your Microsoft 365 organization
 
-![Application IDs](images/email-ms365-04-app-overview-ids.png)
+![Application IDs](email-ms365-04-app-overview-ids.png)
 
 > **Tip**: Keep this browser tab open - you'll copy these values into Leihs in Step 4.
 
@@ -80,17 +80,17 @@ Now you need to grant the app permission to send emails.
 1. In the left sidebar, click **API permissions**
 2. Click **Add a permission**
 
-![Add Permission](images/email-ms365-05-api-permissions-add.png)
+![Add Permission](email-ms365-05-api-permissions-add.png)
 
 3. Select **Microsoft Graph** (the API for Microsoft 365 services)
 
-![Select Microsoft Graph](images/email-ms365-06-select-graph-api.png)
+![Select Microsoft Graph](email-ms365-06-select-graph-api.png)
 
 4. Select **Delegated permissions** (this means the app acts on behalf of a signed-in user)
 5. Search for `Mail.Send`
 6. Check the box next to **Mail.Send** and click **Add permissions**
 
-![Select Mail.Send](images/email-ms365-07-mail-send-permission.png)
+![Select Mail.Send](email-ms365-07-mail-send-permission.png)
 
 ### 2.2 Admin Consent (if required)
 
@@ -111,13 +111,13 @@ The client secret is like a password that Leihs uses to authenticate with Micros
 
 1. In the left sidebar, click **Certificates & secrets**
 
-![Secrets Page](images/email-ms365-08-secrets-empty.png)
+![Secrets Page](email-ms365-08-secrets-empty.png)
 
 2. Click **New client secret**
 3. Enter a description (e.g., "Leihs Email Integration")
 4. Select an expiration period (maximum 24 months)
 
-![Add Secret Dialog](images/email-ms365-09-add-secret-dialog.png)
+![Add Secret Dialog](email-ms365-09-add-secret-dialog.png)
 
 ### 3.2 Copy the Secret Value
 
@@ -126,7 +126,7 @@ The client secret is like a password that Leihs uses to authenticate with Micros
 
 > **Warning**: Copy the **Value**, not the "Secret ID". The Value is the long string you need. If you navigate away without copying it, you'll need to create a new secret.
 
-![Secret Created](images/email-ms365-10-secret-created.png)
+![Secret Created](email-ms365-10-secret-created.png)
 
 > **Set a Calendar Reminder**: The secret expires after the period you selected (max 24 months). Set a reminder to renew it before it expires. See [Troubleshooting: Renewing an Expired Secret](#renewing-an-expired-client-secret) for the renewal process.
 
@@ -156,7 +156,7 @@ Also configure:
 
 Click **Save**.
 
-![Leihs MS365 Settings](images/email-ms365-11-leihs-ms365-settings.png)
+![Leihs MS365 Settings](email-ms365-11-leihs-ms365-settings.png)
 
 ## Step 5: Connect a Mailbox
 
@@ -169,7 +169,7 @@ You need to authorize Leihs to send emails from a specific mailbox.
 3. Enter the email address you want to send from
 4. Click **Authorize with Microsoft**
 
-![Add Mailbox](images/email-ms365-16-leihs-add-mailbox.png)
+![Add Mailbox](email-ms365-16-leihs-add-mailbox.png)
 
 ### 5.2 Sign In and Authorize
 
@@ -182,13 +182,13 @@ You'll be redirected to Microsoft's sign-in page:
    - "View your basic profile"
 3. Click **Accept**
 
-![OAuth Consent Screen](images/email-ms365-17-oauth-consent.png)
+![OAuth Consent Screen](email-ms365-17-oauth-consent.png)
 
 ### 5.3 Verify the Connection
 
 After authorization, you'll be redirected back to Leihs. The mailbox should appear with status **Connected** and show a token expiration date.
 
-![Mailbox Connected](images/email-ms365-18-mailbox-connected.png)
+![Mailbox Connected](email-ms365-18-mailbox-connected.png)
 
 ## Step 6: Test Email Sending
 
@@ -202,11 +202,11 @@ Verify everything works by sending a test email.
    - **Message**: Enter a test message
 3. Click **Send Test Email**
 
-![Send Test Email](images/email-ms365-19-send-test-email.png)
+![Send Test Email](email-ms365-19-send-test-email.png)
 
 4. Check your inbox for the test email
 
-![Email Received](images/email-ms365-20-email-received.png)
+![Email Received](email-ms365-20-email-received.png)
 
 If the email arrives successfully, your Microsoft 365 email integration is complete!
 
@@ -291,7 +291,7 @@ A shared mailbox doesn't require a Microsoft 365 license, making it a cost-effec
 2. Navigate to **Recipients** → **Mailboxes** → **Add a shared mailbox**
 3. Enter a name and email address for your notifications mailbox
 
-![Create Shared Mailbox](images/email-ms365-12-create-shared-mailbox.png)
+![Create Shared Mailbox](email-ms365-12-create-shared-mailbox.png)
 
 ### A.2 Enable Sign-In for the Shared Mailbox
 
@@ -299,15 +299,15 @@ A shared mailbox doesn't require a Microsoft 365 license, making it a cost-effec
 2. Navigate to **Users** → **Active Users** (not "Shared mailboxes"!)
 3. Find your shared mailbox in the user list
 
-![Active Users List](images/email-ms365-13-admin-users-list.png)
+![Active Users List](email-ms365-13-admin-users-list.png)
 
 4. Click on the mailbox and then **Reset password** to set a password
 
-![Reset Password](images/email-ms365-14-reset-password.png)
+![Reset Password](email-ms365-14-reset-password.png)
 
 5. In the user settings, you'll see **Sign-in blocked** - click **Unblock sign-in**
 
-![Sign-in Blocked](images/email-ms365-15-signin-blocked.png)
+![Sign-in Blocked](email-ms365-15-signin-blocked.png)
 
 6. **Wait 15-30 minutes** for the changes to propagate through Microsoft's systems
 
