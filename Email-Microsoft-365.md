@@ -84,9 +84,9 @@ After registration, you'll see the app's **Overview** page. Copy these two value
 - **Application (client) ID** - identifies your app
 - **Directory (tenant) ID** - identifies your Microsoft 365 organization
 
-![Application IDs](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-04-app-overview-ids.png)
-
 > **Tip**: Keep this browser tab open - you'll copy these values into Leihs in Step 4.
+
+![Application IDs](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-04-app-overview-ids.png)
 
 ## Step 2: Configure API Permissions
 
@@ -155,17 +155,22 @@ Now enter the Azure app details in Leihs.
 
 1. Log in to Leihs as an administrator
 2. Go to **Admin** → **Settings** → **Email**
-3. Click **Edit** to open the settings form
+3. The page shows two tabs: **Settings** (current configuration) and **Test & History** (send test emails, view sent log)
+
+![Email Settings page](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-21-email-settings-top.png)
+
+4. Click **Edit** to open the settings form
 
 ### 4.2 Enter the Microsoft 365 Configuration
 
 In the **Microsoft 365 OAuth Settings** section:
 
 - Check **Microsoft 365 OAuth Enabled**
+- Set **MS365 Auth Mode** to **Delegated (OAuth per mailbox)** (this method) — see [Client Credentials with Exchange RBAC](#client-credentials-with-exchange-rbac) for the alternative
 - **Client ID**: Paste the Application (client) ID from Step 1.4
 - **Tenant ID**: Paste the Directory (tenant) ID from Step 1.4
 - **Client Secret**: Paste the secret Value from Step 3.2
-- Leave **Token URL** and **Graph Send URL** as their defaults
+- Leave **Token URL** and **Graph Send URL** as their defaults — `{tenant_id}` / `{user_id}` placeholders are substituted automatically when emails are sent
 
 Also configure:
 - **default_from_address**: Enter the email address you'll send from (must match an authorized mailbox)
@@ -173,7 +178,7 @@ Also configure:
 
 Click **Save**.
 
-![Leihs MS365 Settings](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-11-leihs-ms365-settings.png)
+![Leihs Edit SMTP — Delegated mode](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-11-leihs-ms365-settings.png)
 
 ## Step 5: Connect a Mailbox
 
@@ -226,6 +231,12 @@ Verify everything works by sending a test email.
 ![Email Received](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-20-email-received.png)
 
 If the email arrives successfully, your Microsoft 365 email integration is complete!
+
+### 6.1 Email History
+
+Below the test form, the **Email History** table lists recent send attempts with status (Sent/Failed), retry count, and the response message returned by Microsoft Graph. Use it to verify both happy and error paths and to debug delivery problems.
+
+![Email History](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-27-email-history.png)
 
 ---
 
@@ -473,27 +484,49 @@ Test-ServicePrincipalAuthorization -Identity "YOUR_SP_OBJECT_ID" -Resource "othe
 
 ### RBAC Step 6: Configure Leihs
 
-> **Coming soon**: Client Credentials (RBAC) support in Leihs is currently being implemented ([PR #2030](https://github.com/leihs/leihs/pull/2030)). The steps below describe the planned configuration. This section will be updated with screenshots once the feature is released.
+> **Status**: Client Credentials (RBAC) support is implemented in Leihs ([PR #2030](https://github.com/leihs/leihs/pull/2030)) and verified end-to-end against the Microsoft Graph API.
 
 1. Log in to Leihs as an administrator
 2. Go to **Admin** → **Settings** → **Email** → **Edit**
-3. Configure:
-   - Check **Microsoft 365 OAuth Enabled**
-   - Set **MS365 Auth Mode** to **Client Credentials (RBAC)**
-   - **Client ID**: Paste the Application (client) ID
-   - **Tenant ID**: Paste the Directory (tenant) ID
-   - **Client Secret**: Paste the secret Value
-   - Leave **Token URL** and **Graph Send URL** as their defaults
-   - Set **default_from_address** to the mailbox you configured in the RBAC scope
-4. Click **Save**
 
-> There is no need to set up mailboxes in the "MS365 Mailboxes" tab — in Client Credentials mode, Leihs authenticates directly with the client secret and the RBAC scope controls which mailboxes can be used.
+In the **Microsoft 365 OAuth Settings** section of the Edit modal:
+
+3. Check **Microsoft 365 OAuth Enabled**
+4. Set **MS365 Auth Mode** to **Client Credentials (RBAC)**
+5. Fill in:
+   - **Client ID**: the Application (client) ID from RBAC Step 1.4
+   - **Tenant ID**: the Directory (tenant) ID from RBAC Step 1.4
+   - **Client Secret**: the secret Value from RBAC Step 2.2
+   - Leave **Token URL** and **Graph Send URL** as their defaults — `{tenant_id}` / `{user_id}` placeholders are substituted automatically
+   - Set **default_from_address** to the mailbox you configured in the Management Scope (RBAC Step 4.4)
+6. Click **Save**
+
+![Edit SMTP — Client Credentials (RBAC) selected](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-24-edit-modal-rbac.png)
+
+> No per-mailbox setup is needed in the "MS365 Mailboxes" tab — in Client Credentials mode that tab is not shown. Authentication uses the client secret directly and the Exchange Management Scope controls which mailboxes the app can send from.
+
+After saving, the read-only **Settings** tab shows the active RBAC configuration:
+
+![Settings tab — RBAC mode active](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-22-settings-rbac.png)
 
 ### RBAC Step 7: Test Email Sending
 
-Send a test email from Leihs to verify the integration works end-to-end. The email should arrive showing the sender as the mailbox you configured in the RBAC scope.
+1. Open the **Test & History** tab in Email Settings
+2. Fill in the test email form:
+   - **From Address**: an address inside the Management Scope you configured
+   - **To Address**: your test recipient
+   - **Subject** and **Message**
+3. Click **Send Test Email**
 
-![Email Received](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-rbac-17-email-received-gmail.png)
+![Send Test Email](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-19-send-test-email.png)
+
+The email should arrive showing the sender as the mailbox you configured in the RBAC scope:
+
+![Email Received](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-20-email-received.png)
+
+The **Email History** table below the test form records each attempt with status, retry count and the message returned by Microsoft Graph — useful for verifying both happy and error paths (e.g. an `ErrorInvalidUser` 404 for a sender outside the Management Scope).
+
+![Email History](https://raw.githubusercontent.com/wiki/eins78/leihs/images/email-ms365-27-email-history.png)
 
 ### RBAC Troubleshooting
 
